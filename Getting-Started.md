@@ -1,4 +1,6 @@
-# Getting Started
+[Back to Home](https://github.com/SpazeDog/rootfw/wiki)
+
+______________________________
 
 The first thing to do is to create a new shell connection. There are two ways to do this. 
 
