@@ -2,7 +2,8 @@
 
 ### Table of content
 
-* [Getting Started](https://github.com/SpazeDog/rootfw/wiki/Getting-Started)
+* Basic
+    * [Getting Started](https://github.com/SpazeDog/rootfw/wiki/Getting-Started)
 
 ### About
 > What is RootFW?
