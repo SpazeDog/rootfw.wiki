@@ -1,5 +1,10 @@
 # RootFW 4
 
+### Table of content
+
+* [Getting Started](https://github.com/SpazeDog/rootfw/wiki/Getting-Started)
+
+### About
 > What is RootFW?
 
 RootFW is a large SuperUser library. Android is an OS build on top of the Linux kernel, which means that it is capable of performing tasks as the build-in linux administrator 'root'. However, Android's main environment is running inside a custom Java VM server, which has no 'root' support, as it is using it's own mechanism to maintain privileges. This means that 'root' tasks can only be performed in the Linux shell, by using Gnu/Linux binaries (shell commands) to manipulate files and kernel entries. This is what RootFW can help do in an easy way. 
