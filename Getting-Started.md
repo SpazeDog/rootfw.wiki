@@ -161,3 +161,64 @@ stream.execute("cat /dev/intput/event0");
 This instance will keep monitoring the output from the command _(Since /dev/intput/event0 will never end)_ and parse each new line to the callback. Each ShellStream instance uses their own connection, so this will not affect any other shells from being used. 
 
 The difference between this and the asynchronous execution, is that this one does not wait for the command to end. The asynchronous execution might be executed asynchronous, but it's callback is not called until it receives a result code, which is not parsed until the current command has ended. The streamer on the other hand parses each new line that it receives and then waits for the next.
+
+### Execution Attempts
+
+Because Android does not have any standard when it comes to the shell and the available tools, it can be a pain to figure out when to use what. Most Android versions does have a `toolbox` binary with a very limited stack of very trimmed tools, but the support differ from each `toolbox` version depending on who compiled the OS. Custom ROM's often has the more efficient `busybox` binary, but also here the versions differ a lot. A few custom ROM's has been kind enough to link each supported command to it's `busybox` binary, for an example `cat -> /system/xbin/busybox`, but this is not something that can be relied upon. 
+
+To get around this issue and make it easier to handle these difference environments, RootFW uses `attempts` which basically means throwing a bunch of commands at the shell and have it try each of them until one succeeds. 
+
+```java
+Result result = RootFW.execute(new String[]{"ls", "busybox ls", "toolbox ls"});
+
+if (result.wasSuccessful()) {
+    // One of these commands was a success
+}
+```
+
+On environments where `ls` has been linked to `busybox`, the shell will stop and return the result of the first command. On environments without the link but still with `busybox` available, the shell will stop and return the result of the second command. And on environments only having `toolbox` to work with, the third command is the successful one. 
+
+Whether or not a command is successful or not depends on the result code. This number is compared against a list of numbers, which can come from different places. Default numbers are stored in a property within the `Shell` class _(Only 0 by default)_. These numbers can be added and removed using `Shell.addResultCode` and `Shell.removeResultCode`, which will affect any commands executed by that specific instance after the change. 
+
+It is however also possible to add additional numbers per execution, by adding additional arguments to `Shell.execute` or `Shell.executeAsync`. This will only affect that specific execution. 
+
+```java
+Result result = RootFW.execute(new String[]{"ls", "busybox ls"}, new Integer[]{2, 130}, null);
+
+if (result.wasSuccessful()) {
+    // One of these commands was a success
+}
+```
+
+The above execution will be considered a success on result codes 0, 2 and 130. 
+
+But there can be circumstances where matching result codes is not enough. If we try to use `grep` on a file, then `busybox` for an example will return `1` both if `grep` is not supported and if there was no matches in the file. The later is not actually an error, so this should be considered a success. We can handle this by using the `Shell.OnShellValidateListener` interface. 
+
+```java
+Result result = RootFW.execute(new String[]{"grep match file", "busybox grep match file"}, null, new OnShellValidateListener(){
+    @Override
+    public Boolean onShellValidate(String command, Integer result, List<String> output, Set<Integer> resultCodes) {
+        return result.equals(0) || output.size() == 0;
+    }
+});
+
+if (result.wasSuccessful()) {
+    // One of these commands was a success
+}
+``` 
+
+In the above code our callback will be called at the end of each attempt. We then check the result code to see if it is `0` in which case it was a success. Otherwise we check the length of our output. If that contains 0 lines, then we still have a success as errors would print error messages. 
+
+Attempts can be very helpful, however we don't want to manually type in all of them for each command that we want to execute. Instead we can use `Shell.createAttempts` which can do most of the work for us. What this does, is that it creates one attempts per index in `Common.BINARIES`. This property contains all of the different binaries that it should try, for an example `busybox` and `toolbox`. If you want to use others, just change the property.
+
+```java
+Result result = RootFW.createAttempts("ls").execute();
+```
+
+The above will execute `ls`, `busybox ls` and `toolbox ls` based on the `Common.BINARIES` property. If you need to add the binaries elsewhere other than at the beginning, just use the prefix `%binary`.
+
+```java
+Result result = RootFW.createAttempts("( %binary test -e 'file' && echo yes ) || ( %binary test ! -e 'file' && echo no )").execute();
+```
+
+The above will replace `%binary` with each index in `Common.BINARIES` and create an attempt per index. 
