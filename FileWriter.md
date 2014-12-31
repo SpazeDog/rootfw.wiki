@@ -19,6 +19,6 @@ This can also be accessed from `RootFW` or from `Shell`
 FileWriter writer = RootFW.getFileWriter("/path/to/file");
 ```
 
-This is the best solution, as the `FileReader` will have access to the shell connection, which is used to get the best option for accessing the file using root. 
+This is the best solution, as the `FileWriter` will have access to the shell connection, which is used to get the best option for accessing the file using root. 
 
 The `OutputStream` is using a different shell connection and will not stop any regular shell from being accessed to do being busy. 
