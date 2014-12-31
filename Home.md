@@ -4,6 +4,9 @@
 
 * Basic
     * [Getting Started](https://github.com/SpazeDog/rootfw/wiki/Getting-Started)
+* I/O
+    * [FileReader](https://github.com/SpazeDog/rootfw/wiki/FileReader)
+    * [FileWriter](https://github.com/SpazeDog/rootfw/wiki/FileWriter)
 
 ### About
 > What is RootFW?
