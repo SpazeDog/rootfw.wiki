@@ -9,6 +9,8 @@
     * [FileWriter](https://github.com/SpazeDog/rootfw/wiki/FileWriter)
 * Containers
     * [Data](https://github.com/SpazeDog/rootfw/wiki/Data-Container)
+* Utils
+    * [File](https://github.com/SpazeDog/rootfw/wiki/File-Utils)
 
 ### About
 > What is RootFW?
