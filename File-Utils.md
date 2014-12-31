@@ -1,0 +1,89 @@
+[Back to Home](https://github.com/SpazeDog/rootfw/wiki)
+
+______________________________
+**This page is not yet finished and the related class has not yet been committed**
+______________________________
+
+The `File` utility class works much the same way as the `java.io.File` class, only this one not only contains a lot more tools, but it is also able to work with `root` privileges. 
+
+You can get an instance of the `File` class by using `Shell.getFile` or `RootFW.getFile`.
+
+```java
+if (RootFW.connect()) {
+    File file = RootFW.getFile("/path/to/file");
+}
+```
+
+### Reading
+
+There are a few different read options in the `File` class.
+
+1. `File.read` which will pull all of the content from the file into a `FileData` object _(Extended from `Data`)_. 
+2. `File.readOneLine` which will pull the first line from the file and return it as a `String`.
+3. `File.readMatch` which will pull all lines from the file that matches a word or sentence. Like `File.read` this will also return a `FileData` object. 
+4. `File.getFileReader` which will create an `InputStream` using the [FileReader](https://github.com/SpazeDog/rootfw/wiki/FileReader) class.
+
+```java
+if (RootFW.connect()) {
+    File file = RootFW.getFile("/path/to/file");
+
+    if (file.isFile()) {
+        FileData data = file.read();
+
+        for (String line : data.getArray()) {
+
+        }
+    }
+}
+```
+
+### Writing
+
+There are two options for writing to a file.
+
+1. `File.write` which will write each index from a `String Array` as one line to the file, with automatic line ending. 
+2. `File.getFileWriter` which will create an `OutputStream` using the [FileWriter](https://github.com/SpazeDog/rootfw/wiki/FileWriter) class.
+
+```java
+if (RootFW.connect()) {
+    File file = RootFW.getFile("/path/to/file");
+
+    if (!file.isDirectory()) {
+        // Write one line to the file
+        file.write("Some content");
+
+        // Write multiple lines to the file, and append it to the current content
+        file.write(new String[]{"Some content", "Some content"}, true);
+    }
+}
+```
+
+### Create Links and Directories
+
+1. `File.createDirectory` creates the directory if it does not already exist. 
+2. `File.createDirectories` creates the directory if it does not already exist. This however will recursively create any missing parent folders, whereas the one above will fail if these does not already exist. 
+3. `File.createLink` creates a link to the current file or directory.
+
+```java
+File file = RootFW.getFile("/path/for/the/folder");
+
+if (file.createDirectories()) {
+    // Create a link to this directory
+    file.createLink("/path/to/the/link");
+}
+```
+
+### Removing File, Links and Directories
+
+This can be done using `File.remove` which will remove any type of file, whether this being a link or folder, or a regular file. 
+
+```java
+File file = RootFW.getFile("/path/for/the/folder");
+
+if (file.exists()) {
+    file.remove();
+}
+```
+
+### Listing and Details
+
