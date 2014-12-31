@@ -87,3 +87,24 @@ if (file.exists()) {
 
 ### Listing and Details
 
+1. `File.getDetails` returns a `FileStat` object containing a lot of information about a file or directory.
+2. `File.getDetailedList` return an array of `FileStat` object for each file and folder within a directory.
+3. `File.getList` return a `String Array` of all file and folder names within a directory.
+
+```java
+File file = RootFW.getFile("/path/to/a/file");
+
+if (file.exists()) {
+    FileStat stat = file.getDetails();
+
+    stat.name(); // The name of this file
+    stat.link(); // The original path, if this file is a link
+    stat.type(); // Type of file, for an example 'd' for directory, 'b' for block device and so on
+    stat.user(); // The owners user id
+    stat.group(); // The owners group id
+    stat.access(); // The access like 'drwxrwxr-x'
+    stat.permission(); // Numbered access like '0754'
+    stat.mm() // The file Major:Minor number, If this is a Block or Character device file
+    stat.size() // File size in bytes. Only works on files, otherwise '0'
+}
+```
