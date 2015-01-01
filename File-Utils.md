@@ -108,3 +108,20 @@ if (file.exists()) {
     stat.size() // File size in bytes. Only works on files, otherwise '0'
 }
 ```
+
+### Copying and Moving
+
+1. `File.move` move a file or directory from one location to another. 
+2. `File.rename` move a file or directory within the same location, but using a different name _(renaming)_. 
+3. `File.copy` copy a file or directory into another location. 
+
+```java
+File file = RootFW.getFile("/path/to/old/location//file");
+
+if (file.exists()) {
+    // Move the file and overwrite any existing 
+    file.move("/path/to/new/location/file", true);
+}
+```
+
+When moving or renaming, the file pointer will be changed in order to keep pointing at that specific file or directory. Any other `File` instances in any `Shell` instances, pointing to that same file or directory, will be automatically updated as well. 
