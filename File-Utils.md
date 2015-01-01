@@ -63,6 +63,7 @@ if (RootFW.connect()) {
 1. `File.createDirectory` creates the directory if it does not already exist. 
 2. `File.createDirectories` creates the directory if it does not already exist. This however will recursively create any missing parent folders, whereas the one above will fail if these does not already exist. 
 3. `File.createLink` creates a link to the current file or directory.
+4. `File.CreateAsLink` makes this a link to a specified location.
 
 ```java
 File file = RootFW.getFile("/path/for/the/folder");
