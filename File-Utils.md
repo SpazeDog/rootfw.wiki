@@ -1,8 +1,6 @@
 [Back to Home](https://github.com/SpazeDog/rootfw/wiki)
 
 ______________________________
-**This page is not yet finished and the related class has not yet been committed**
-______________________________
 
 The `File` utility class works much the same way as the `java.io.File` class, only this one not only contains a lot more tools, but it is also able to work with `root` privileges. 
 
