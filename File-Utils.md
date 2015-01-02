@@ -117,7 +117,7 @@ if (file.exists()) {
 3. `File.copy` copy a file or directory into another location. 
 
 ```java
-File file = RootFW.getFile("/path/to/old/location//file");
+File file = RootFW.getFile("/path/to/old/location/file");
 
 if (file.exists()) {
     // Move the file and overwrite any existing 
@@ -126,3 +126,22 @@ if (file.exists()) {
 ```
 
 When moving or renaming, the file pointer will be changed in order to keep pointing at that specific file or directory. Any other `File` instances in any `Shell` instances, pointing to that same file or directory, will be automatically updated as well. 
+
+### Permissions and Ownership
+
+These things can be changed using the method `File.changeAccess`. 
+
+```java
+File file = RootFW.getFile("/path/to/file");
+
+if (file.exists()) {
+    // Change access using user and group names
+    file.changeAccess("system", "system", 0775);
+
+    // Change access using uid and gid
+    file.changeAccess(1000, 1000, 0775);
+
+    // Only change the permissions and do it recursively
+    file.changeAccess(null, null, 0775, true);
+}
+```
