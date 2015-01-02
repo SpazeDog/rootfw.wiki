@@ -150,14 +150,14 @@ if (file.exists()) {
 
 There are 2 different versions of `File.runInShell` that can be used to execute the current file. 
 
-**Synchronized**
+**Synchronized**  
 Execute the file normally and return it's output
 ```java
 File file = RootFW.getFile("/path/to/file");
 Result result = file.runInShell();
 ```
 
-**Asynchronized**
+**Asynchronized**  
 Execute the file asynchronized by parsing a `OnShellResultListener` callback.
 ```java
 File file = RootFW.getFile("/path/to/file");
@@ -171,7 +171,7 @@ Result result = file.runInShell(new OnShellResultListener() {
 
 Both methods will make sure that the file is executable before running it. Just make sure that the filesystem where it is located is allowed to execute files. 
 
-**Recovery**
+**Recovery**  
 You can also use `runInRecovery` to reboot the device and have it automatically run a package. 
 
 ```java
