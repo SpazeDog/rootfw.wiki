@@ -136,12 +136,12 @@ File file = RootFW.getFile("/path/to/file");
 
 if (file.exists()) {
     // Change access using user and group names
-    file.changeAccess("system", "system", 0775);
+    file.changeAccess("system", "system", 775);
 
     // Change access using uid and gid
-    file.changeAccess(1000, 1000, 0775);
+    file.changeAccess(1000, 1000, 775);
 
     // Only change the permissions and do it recursively
-    file.changeAccess(null, null, 0775, true);
+    file.changeAccess(-1, -1, 775, true);
 }
 ```
