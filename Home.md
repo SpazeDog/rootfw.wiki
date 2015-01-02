@@ -11,8 +11,8 @@
     * [Data](https://github.com/SpazeDog/rootfw/wiki/Data-Container)
 * Utils
     * [File](https://github.com/SpazeDog/rootfw/wiki/File-Utils)
-    * [FileSystem]()
-        * [Disk]()
+    * [FileSystem](https://github.com/SpazeDog/rootfw/wiki/Filesystem-Utils)
+        * [Disk](https://github.com/SpazeDog/rootfw/wiki/Disk-Utils)
 
 ### About
 > What is RootFW?
