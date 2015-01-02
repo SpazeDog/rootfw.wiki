@@ -170,3 +170,13 @@ Result result = file.runInShell(new OnShellResultListener() {
 ```
 
 Both methods will make sure that the file is executable before running it. Just make sure that the filesystem where it is located is allowed to execute files. 
+
+**Recovery**
+You can also use `runInRecovery` to reboot the device and have it automatically run a package. 
+
+```java
+File file = RootFW.getFile("/path/to/file.zip");
+file.runInRecovery();
+```
+
+This will copy the zip file into the cache partition of the device, write a recovery command file and reboot the device into the recovery. The method is also A2SD aware in that it will notice if the cache location has been replaced to point to another location. In this case, it will mount the original cache partition to a second location and copy the file to that location instead. 
