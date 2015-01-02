@@ -180,3 +180,17 @@ file.runInRecovery();
 ```
 
 This will copy the zip file into the cache partition of the device, write a recovery command file and reboot the device into the recovery. The method is also A2SD aware in that it will notice if the cache location has been replaced to point to another location. In this case, it will mount the original cache partition to a second location and copy the file to that location instead. 
+
+### Extracting Resources
+
+The `File` class makes it easy to extract resources from Android applications. You can use `extractResource` for both `res/` and `assets/` content. 
+
+```java
+File file = RootFW.getFile("/path/where/to/extract/file");
+
+// Write the content from assets/filename in the package to this file
+file.extractResource(context, "filename");
+
+// Write the content from res/raw/file in the package to this file
+file.extractResource(context, R.raw.file);
+```
