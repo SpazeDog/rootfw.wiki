@@ -145,3 +145,28 @@ if (file.exists()) {
     file.changeAccess(-1, -1, 775, true);
 }
 ```
+
+### Executing files
+
+There are 2 different versions of `File.runInShell` that can be used to execute the current file. 
+
+**Synchronized**
+Execute the file normally and return it's output
+```java
+File file = RootFW.getFile("/path/to/file");
+Result result = file.runInShell();
+```
+
+**Asynchronized**
+Execute the file asynchronized by parsing a `OnShellResultListener` callback.
+```java
+File file = RootFW.getFile("/path/to/file");
+Result result = file.runInShell(new OnShellResultListener() {
+    @Override
+    public void onShellResult(Result result) {
+
+    }
+});
+```
+
+Both methods will make sure that the file is executable before running it. Just make sure that the filesystem where it is located is allowed to execute files. 
