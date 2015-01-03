@@ -45,3 +45,23 @@ Disk disk = RootFW.getDisk("/mountPoint1");
 // Unmount this location
 disk.unmount();
 ```
+
+### Details
+
+1. `Disk.getMountDetails` get mount information from `/proc/mounts`.
+2. `Disk.getDiskDetails` get mount information from the `df` linux command.
+3. `Disk.getFsDetails` get mount information from `fstab` or one of the `init.*.rc` files, depending on your device type and Android version. 
+
+```java
+// Get the device file mounted at /data
+Disk disk = RootFW.getDisk("/data");
+disk.getMountDetails().device();
+
+// Get the mount point for a device file
+Disk disk = RootFW.getDisk("/dev/block/mmcblk0p1");
+disk.getMountDetails().location();
+
+// Get partition size
+Disk disk = RootFW.getDisk("/data");
+disk.getDiskDetails().size();
+```
