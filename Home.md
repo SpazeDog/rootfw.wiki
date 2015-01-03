@@ -13,6 +13,8 @@
     * [File](https://github.com/SpazeDog/rootfw/wiki/File-Utils)
     * [FileSystem](https://github.com/SpazeDog/rootfw/wiki/Filesystem-Utils)
         * [Disk](https://github.com/SpazeDog/rootfw/wiki/Disk-Utils)
+    * [Device](https://github.com/SpazeDog/rootfw/wiki/Device-Utils)
+        * [Process](https://github.com/SpazeDog/rootfw/wiki/Process-Utils)
 
 ### About
 > What is RootFW?
