@@ -16,6 +16,9 @@
         * [Disk](https://github.com/SpazeDog/rootfw/wiki/Disk-Utils)
     * [Device](https://github.com/SpazeDog/rootfw/wiki/Device-Utils)
         * [Process](https://github.com/SpazeDog/rootfw/wiki/Process-Utils)
+    * [Memory](https://github.com/SpazeDog/rootfw/wiki/Memory-Utils)
+        * [Swap](https://github.com/SpazeDog/rootfw/wiki/Swap-Utils)
+        * [CompCache](https://github.com/SpazeDog/rootfw/wiki/CompCache-Utils)
 
 ### About
 > What is RootFW?
