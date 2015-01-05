@@ -25,3 +25,5 @@ You can of course also choose the priority of the swap device.
 ```java
 swap.setSwapOn(10);
 ```
+
+Note that if you want to handle CompCache/ZRam devices, you should instead use the extended [CompCache](https://github.com/SpazeDog/rootfw/wiki/CompCache-Utils) class. 
