@@ -4,6 +4,7 @@
 
 * Basic
     * [Getting Started](https://github.com/SpazeDog/rootfw/wiki/Getting-Started)
+    * [ShellStreamer](https://github.com/SpazeDog/rootfw/wiki/ShellStreamer)
     * [Full Docmentation](https://spazedog.github.io/rootfw/RootFW4-Docs/index.html)
 * I/O
     * [FileReader](https://github.com/SpazeDog/rootfw/wiki/FileReader)
