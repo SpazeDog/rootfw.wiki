@@ -130,38 +130,6 @@ This one makes an asynchronous execution and uses a callback to catch the result
 
 Just note that even though the call is made asynchronous, the shell is still going to be busy until the execution is done. 
 
-**Shell input streamer**
-```java
-// Create a new stream
-ShellStream stream = new ShellStream(true, new OnStreamListener() {
-    @Override
-    public void onStreamStart() {
-        // A new command has started
-    }
-
-    @Override
-    public void onStreamInput(String outputLine) {
-        // A new output line has been retrieved from the shell
-    }
-
-    @Override
-    public void onStreamStop(Integer resultCode) {
-        // The command is done
-    }
-
-    @Override
-    public void onStreamDied() {
-        // The connection has died or been closed
-    }
-});
-
-// Start a consistent event
-stream.execute("cat /dev/intput/event0");
-```
-This instance will keep monitoring the output from the command _(Since /dev/intput/event0 will never end)_ and parse each new line to the callback. Each ShellStream instance uses their own connection, so this will not affect any other shells from being used. 
-
-The difference between this and the asynchronous execution, is that this one does not wait for the command to end. The asynchronous execution might be executed asynchronous, but it's callback is not called until it receives a result code, which is not parsed until the current command has ended. The streamer on the other hand parses each new line that it receives and then waits for the next.
-
 ### Execution Attempts
 
 Because Android does not have any standard when it comes to the shell and the available tools, it can be a pain to figure out when to use what. Most Android versions does have a `toolbox` binary with a very limited stack of very trimmed tools, but the support differ from each `toolbox` version depending on who compiled the OS. Custom ROM's often has the more efficient `busybox` binary, but also here the versions differ a lot. A few custom ROM's has been kind enough to link each supported command to it's `busybox` binary, for an example `cat -> /system/xbin/busybox`, but this is not something that can be relied upon. 
